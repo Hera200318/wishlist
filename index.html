@@ -233,7 +233,7 @@
     // =========================================================================
     // Constants & Templates (from wishlist_app_product_brief.docx)
     // =========================================================================
-    const STORAGE_KEY = 'wishlist_app_live_v1';
+    const STORAGE_KEY = 'wishlist_app_live_v2';
 
     const OCCASIONS = [
       'Birthday', 'Christmas', 'New Year', 'Anniversary', "Valentine's Day",
@@ -276,8 +276,8 @@
         welcome: 'Thank you for celebrating with me! Pick whatever feels easy.',
         coverPreset: 'birthday',
         items: [
-          { name: 'Wireless Noise-Cancelling Headphones', description: 'Cozy over-ear headphones for commutes and late study nights.', category: 'Electronics', priority: 'must', quantity: 1, price: 89, currency: 'USD', variation: 'Cream / White', notes: 'Any similar minimalist model works!' },
-          { name: 'Scented Soy Candle Set', description: 'Soft lavender, chamomile, or linen scents.', category: 'Home', priority: 'fun', quantity: 2, price: 18, currency: 'USD', variation: 'Matte glass jar', notes: '' },
+          { name: 'Wireless Noise-Cancelling Headphones', description: 'Cozy over-ear headphones for commutes and late study nights.', category: 'Electronics', priority: 'must', quantity: 1, price: 89, currency: 'PHP', variation: 'Cream / White', notes: 'Any similar minimalist model works!' },
+          { name: 'Scented Soy Candle Set', description: 'Soft lavender, chamomile, or linen scents.', category: 'Home', priority: 'fun', quantity: 2, price: 18, currency: 'PHP', variation: 'Matte glass jar', notes: '' },
         ]
       },
       {
@@ -286,8 +286,8 @@
         welcome: 'Thank you for thinking of me this holiday season!',
         coverPreset: 'gift',
         items: [
-          { name: 'Chunky Knit Throw Blanket', description: 'Soft blanket for movie nights.', category: 'Home', priority: 'must', quantity: 1, price: 54, currency: 'USD', variation: 'Oatmeal or sage', notes: '' },
-          { name: 'Matcha Whisking Starter Kit', description: 'Ceramic bowl, bamboo whisk, and scoop.', category: 'Kitchen', priority: 'want', quantity: 1, price: 32, currency: 'USD', variation: 'Speckled cream', notes: '' },
+          { name: 'Chunky Knit Throw Blanket', description: 'Soft blanket for movie nights.', category: 'Home', priority: 'must', quantity: 1, price: 54, currency: 'PHP', variation: 'Oatmeal or sage', notes: '' },
+          { name: 'Matcha Whisking Starter Kit', description: 'Ceramic bowl, bamboo whisk, and scoop.', category: 'Kitchen', priority: 'want', quantity: 1, price: 32, currency: 'PHP', variation: 'Speckled cream', notes: '' },
         ]
       },
       {
@@ -296,7 +296,7 @@
         welcome: 'Your presence is the greatest gift. Here are a few ideas if you wish to give.',
         coverPreset: 'home',
         items: [
-          { name: 'Stoneware Dinnerware Set', description: 'Neutral matte plates for everyday meals.', category: 'Kitchen', priority: 'must', quantity: 4, price: 28, currency: 'USD', variation: 'Warm Ivory', notes: 'Open stock preferred.' },
+          { name: 'Stoneware Dinnerware Set', description: 'Neutral matte plates for everyday meals.', category: 'Kitchen', priority: 'must', quantity: 4, price: 28, currency: 'PHP', variation: 'Warm Ivory', notes: 'Open stock preferred.' },
         ]
       },
       {
@@ -305,7 +305,7 @@
         welcome: 'Come over hungry! If you want to bring a gift, these would make our day.',
         coverPreset: 'home',
         items: [
-          { name: 'Linen Table Napkin Set', description: 'Soft washed linen for hosting dinner.', category: 'Home', priority: 'want', quantity: 2, price: 24, currency: 'USD', variation: 'Sage green', notes: '' },
+          { name: 'Linen Table Napkin Set', description: 'Soft washed linen for hosting dinner.', category: 'Home', priority: 'want', quantity: 2, price: 24, currency: 'PHP', variation: 'Sage green', notes: '' },
         ]
       },
       {
@@ -314,7 +314,7 @@
         welcome: 'Thank you for welcoming baby with so much love!',
         coverPreset: 'gift',
         items: [
-          { name: 'Organic Cotton Swaddle Set', description: 'Breathable, gentle muslin wraps.', category: 'Other', priority: 'must', quantity: 2, price: 30, currency: 'USD', variation: 'Soft pastel neutrals', notes: '' },
+          { name: 'Organic Cotton Swaddle Set', description: 'Breathable, gentle muslin wraps.', category: 'Other', priority: 'must', quantity: 2, price: 30, currency: 'PHP', variation: 'Soft pastel neutrals', notes: '' },
         ]
       },
       {
@@ -355,7 +355,7 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
 
-    const formatMoney = (val, cur = 'USD') => {
+    const formatMoney = (val, cur = 'PHP') => {
       if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return null;
       try {
         return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: Number(val) % 1 === 0 ? 0 : 2 }).format(Number(val));
@@ -531,14 +531,17 @@
       return {
         session: { userId: null },
         pendingAuth: null,
-        prefs: { theme: 'light', notifyInApp: true, notifyEmail: true, notifyReservations: true, notifyReminders: true },
+        prefs: { theme: 'light', defaultCurrency: 'PHP', notifyInApp: true, notifyEmail: true, notifyReservations: true, notifyReminders: true },
         users: [],
+        friends: [],
         wishlists: [],
         items: [],
         reservations: [],
         notifications: [],
         savedIds: [],
         recentlyViewedIds: [],
+        adminInbox: [],
+        adminLogs: [],
         reports: [],
       };
     }
@@ -580,6 +583,15 @@
       activeManageToken: null,
       visitorModeBanner: false,
       lastCreatedToken: null,
+      letsWishTab: 'friends',
+      letsWishSearch: '',
+      letsWishLinkInput: '',
+      viewingFriendId: null,
+      adminTab: 'accounts',
+      adminSearch: '',
+      adminListFilter: 'all',
+      adminListSearch: '',
+      adminInboxFilter: 'all',
     };
 
     function currentUser() {
@@ -761,117 +773,72 @@
     // Core Auth Modal (Passwordless Email + Verification Code)
     // =========================================================================
     function openAuthModal(mode = 'signin') {
-      let step = 'email';
-      let demoCode = '';
-      let emailVal = '';
-      let nameVal = '';
-
-      function renderStep() {
-        if (step === 'email') {
-          openModal({
-            title: mode === 'change-email' ? 'Change email address' : 'Sign in to wishlist',
-            subtitle: 'Passwordless sign-in — just your name and email.',
-            maxW: 'max-w-md',
-            bodyHtml: `
-              <form id="auth-email-form" class="space-y-3.5">
-                ${mode === 'change-email' ? '' : `
-                  <div>
-                    <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Your name</label>
-                    <input type="text" id="auth-name" required placeholder="e.g. Maya Santos" class="w-full px-4 py-3 rounded-2xl text-sm" value="${esc(nameVal)}" />
-                  </div>
-                `}
-                <div>
-                  <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Email address</label>
-                  <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl text-sm" value="${esc(emailVal)}" />
-                </div>
-                <p class="text-[11px] leading-relaxed px-3 py-2 rounded-xl" style="background:var(--accent-soft);color:var(--muted)">
-                  Verification code will appear on the next step to confirm your email in this browser.
-                </p>
-                <button type="submit" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Send verification code</button>
-              </form>
-            `,
-            onMount: (root) => {
-              root.querySelector('#auth-email-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                emailVal = root.querySelector('#auth-email').value.trim().toLowerCase();
-                if (mode !== 'change-email') nameVal = root.querySelector('#auth-name').value.trim();
-                demoCode = String(Math.floor(100000 + Math.random() * 900000));
-                step = 'code';
-                renderStep();
-              });
+      openModal({
+        title: mode === 'change-email' ? 'Change email address' : 'Create or sign in to wishlist',
+        subtitle: mode === 'change-email' ? 'Enter your new private email address.' : 'No password or code needed — just your name and email.',
+        maxW: 'max-w-md',
+        bodyHtml: `
+          <form id="auth-email-form" class="space-y-3.5">
+            ${mode === 'change-email' ? '' : `
+              <div>
+                <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Your name</label>
+                <input type="text" id="auth-name" required placeholder="e.g. Alex Rivera" class="w-full px-4 py-3 rounded-2xl text-sm" />
+              </div>
+            `}
+            <div>
+              <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Email address</label>
+              <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl text-sm" />
+            </div>
+            <button type="submit" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">
+              ${mode === 'change-email' ? 'Save email' : 'Continue to wishlist'}
+            </button>
+          </form>
+        `,
+        onMount: (root) => {
+          root.querySelector('#auth-email-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailVal = root.querySelector('#auth-email').value.trim().toLowerCase();
+            if (!emailVal) return;
+            if (mode === 'change-email') {
+              const me = currentUser();
+              if (!me) return;
+              const dup = state.users.find(x => x.id !== me.id && x.email.toLowerCase() === emailVal);
+              if (dup) { toast('Another account already uses that email', 'error'); return; }
+              me.email = emailVal;
+              if (emailVal === 'henerlorenzana@gmail.com') me.role = 'admin';
+              addNotification(me.id, { kind: 'security', title: 'Email updated', body: `Your private email is now ${emailVal}.` });
+              saveState(); closeModal(); toast('Email updated', 'success'); render();
+              return;
             }
-          });
-        } else {
-          openModal({
-            title: 'Enter verification code',
-            subtitle: `Sent to ${emailVal}`,
-            maxW: 'max-w-md',
-            bodyHtml: `
-              <form id="auth-code-form" class="space-y-3.5">
-                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs" style="background:var(--butter);color:var(--butter-fg)">
-                  <span>Verification code: <strong class="tracking-widest text-sm">${demoCode}</strong></span>
-                  <button type="button" id="autofill-code" class="tap font-semibold underline">Fill</button>
-                </div>
-                <div>
-                  <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">6-digit code</label>
-                  <input type="text" id="auth-code" maxlength="6" required inputmode="numeric" placeholder="123456" class="w-full px-4 py-3 rounded-2xl text-center text-lg font-semibold tracking-[0.35em]" />
-                </div>
-                <button type="submit" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Verify & continue</button>
-                <div class="flex items-center justify-between text-xs pt-1" style="color:var(--muted)">
-                  <button type="button" id="auth-back" class="hover:underline">Use another email</button>
-                  <button type="button" id="auth-resend" class="hover:underline">Resend code</button>
-                </div>
-              </form>
-            `,
-            onMount: (root) => {
-              root.querySelector('#autofill-code').addEventListener('click', () => {
-                root.querySelector('#auth-code').value = demoCode;
-              });
-              root.querySelector('#auth-back').addEventListener('click', () => { step = 'email'; renderStep(); });
-              root.querySelector('#auth-resend').addEventListener('click', () => {
-                demoCode = String(Math.floor(100000 + Math.random() * 900000));
-                toast('New code generated', 'success');
-                renderStep();
-              });
-              root.querySelector('#auth-code-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const entered = root.querySelector('#auth-code').value.trim();
-                if (entered !== demoCode) { toast('Code does not match — try again', 'error'); return; }
-                if (mode === 'change-email') {
-                  const me = currentUser();
-                  if (me) {
-                    me.email = emailVal;
-                    addNotification(me.id, { kind: 'security', title: 'Email updated', body: `Your private email is now verified as ${emailVal}.` });
-                    saveState();
-                    closeModal();
-                    toast('Email updated & verified', 'success');
-                    render();
-                  }
-                } else {
-                  let user = state.users.find(u => u.email.toLowerCase() === emailVal);
-                  if (!user) {
-                    user = {
-                      id: uid('user'), name: nameVal || emailVal.split('@')[0], email: emailVal,
-                      bio: '', avatarData: null, discoverable: true, createdAt: new Date().toISOString()
-                    };
-                    state.users.push(user);
-                    addNotification(user.id, { kind: 'security', title: 'Welcome to wishlist! ✧', body: 'Your wishes deserve a little space. Create your first list anytime.' });
-                  } else if (nameVal) {
-                    user.name = nameVal;
-                  }
-                  state.session = { userId: user.id, isSampleSession: false };
-                  saveState();
-                  closeModal();
-                  sparkleBurst();
-                  toast(`Welcome, ${user.name.split(' ')[0]}!`, 'success');
-                  navigate('home');
-                }
-              });
+            const nameVal = root.querySelector('#auth-name').value.trim();
+            let user = state.users.find(u => u.email.toLowerCase() === emailVal);
+            if (!user) {
+              user = {
+                id: uid('user'),
+                name: nameVal || emailVal.split('@')[0],
+                email: emailVal,
+                role: emailVal === 'henerlorenzana@gmail.com' ? 'admin' : 'user',
+                status: 'active',
+                bio: '',
+                avatarData: null,
+                discoverable: true,
+                createdAt: new Date().toISOString(),
+              };
+              state.users.push(user);
+              addNotification(user.id, { kind: 'security', title: 'Welcome to wishlist! ✧', body: 'Your wishes deserve a little space. Create your first list anytime.' });
+            } else {
+              if (nameVal) user.name = nameVal;
+              if (emailVal === 'henerlorenzana@gmail.com') user.role = 'admin';
             }
+            state.session = { userId: user.id };
+            saveState();
+            closeModal();
+            sparkleBurst();
+            toast(`Welcome, ${user.name.split(' ')[0]}!`, 'success');
+            navigate('home');
           });
         }
-      }
-      renderStep();
+      });
     }
 
     // =========================================================================
@@ -1161,7 +1128,7 @@
               <div>
                 <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Currency</label>
                 <select id="it-cur" class="w-full px-3 py-2.5 rounded-2xl text-sm">
-                  ${CURRENCIES.map(c => `<option value="${c}" ${(existing?.currency || 'PHP') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  ${CURRENCIES.map(c => `<option value="${c}" ${(existing?.currency || state.prefs.defaultCurrency || 'PHP') === c ? 'selected' : ''}>${c}</option>`).join('')}
                 </select>
               </div>
               <div>
@@ -1690,7 +1657,7 @@
             <p class="text-sm leading-relaxed" style="color:var(--muted)">Create cozy lists for birthdays, holidays, weddings, and everyday dreams. Share a secret link — friends reserve gifts with zero sign-up needed.</p>
           </div>
           <div class="space-y-2.5 pt-1">
-            <button type="button" id="wel-start" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Get started with email</button>
+            <button type="button" id="wel-start" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Create account / Sign in</button>
 
             <button type="button" id="wel-explore" class="tap w-full py-3 rounded-2xl text-sm font-medium" style="color:var(--muted)">Browse public wishlists</button>
           </div>
@@ -2285,6 +2252,19 @@
               <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:var(--sky);color:var(--sky-fg)"><i data-lucide="circle-help" class="w-4 h-4"></i></div>
               <div><p class="text-sm font-semibold">Help & FAQ</p><p class="text-[11px]" style="color:var(--muted)">About wishlist</p></div>
             </button>
+            <button type="button" id="prof-go-friends" class="tap app-card rounded-3xl p-4 flex items-center gap-3 text-left">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:var(--blush-soft);color:var(--blush)"><i data-lucide="users" class="w-4 h-4"></i></div>
+              <div><p class="text-sm font-semibold">Let's Wish</p><p class="text-[11px]" style="color:var(--muted)">Friends & requests</p></div>
+            </button>
+            <button type="button" id="prof-go-support" class="tap app-card rounded-3xl p-4 flex items-center gap-3 text-left">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:var(--accent-soft);color:var(--accent)"><i data-lucide="message-square-plus" class="w-4 h-4"></i></div>
+              <div><p class="text-sm font-semibold">Contact Admin</p><p class="text-[11px]" style="color:var(--muted)">Request or report</p></div>
+            </button>
+            ${isPrimaryAdmin() ? `
+            <button type="button" id="prof-go-admin" class="tap app-card rounded-3xl p-4 flex items-center gap-3 text-left">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:var(--butter);color:var(--butter-fg)"><i data-lucide="shield" class="w-4 h-4"></i></div>
+              <div><p class="text-sm font-semibold">Admin Console</p><p class="text-[11px]" style="color:var(--muted)">Manage app</p></div>
+            </button>` : ''}
           </section>
         </div>
       `;
@@ -2309,6 +2289,14 @@
                 </button>
               `).join('')}
             </div>
+          </section>
+
+          <section class="app-card rounded-3xl p-5 space-y-3">
+            <h2 class="font-semibold text-sm">Default Currency</h2>
+            <p class="text-[11px]" style="color:var(--muted)">New wish items automatically start with this currency.</p>
+            <select id="set-default-cur" class="w-full px-3.5 py-3 rounded-2xl text-sm font-medium">
+              ${CURRENCIES.map(c => `<option value="${c}" ${(state.prefs.defaultCurrency || 'PHP') === c ? 'selected' : ''}>${c}${c === 'PHP' ? ' (Philippine Peso ₱)' : ''}</option>`).join('')}
+            </select>
           </section>
 
           <section class="app-card rounded-3xl p-5 space-y-3">
@@ -2378,6 +2366,825 @@
     }
 
     // =========================================================================
+    // Let's Wish — Connect with Friends & View Public/Shared Wishlists
+    // =========================================================================
+    function friendRelation(otherId) {
+      const me = currentUser();
+      if (!me || !state.friends) return null;
+      return state.friends.find(f =>
+        (f.fromId === me.id && f.toId === otherId) || (f.toId === me.id && f.fromId === otherId)
+      ) || null;
+    }
+
+    function renderLetsWish() {
+      const me = currentUser();
+      if (!me) return renderWelcome();
+      if (!Array.isArray(state.friends)) state.friends = [];
+
+      // If viewing a specific friend's profile
+      if (ui.viewingFriendId) {
+        const friend = state.users.find(u => u.id === ui.viewingFriendId);
+        if (friend) {
+          const pubLists = state.wishlists.filter(w => w.ownerId === friend.id && w.privacy === 'public' && w.status === 'active');
+          const rel = friendRelation(friend.id);
+          const initials = friend.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+          return `
+            <div class="view-in space-y-5">
+              <button type="button" id="lw-back-friend" class="tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--surface);border:1px solid var(--border)">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Let's Wish
+              </button>
+              <section class="app-card rounded-[2rem] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-full flex items-center justify-center font-display text-2xl font-semibold shrink-0" style="background:var(--accent-soft);color:var(--accent)">${initials}</div>
+                  <div>
+                    <h1 class="font-display text-2xl font-semibold">${esc(friend.name)}</h1>
+                    <p class="text-xs mt-0.5" style="color:var(--muted)">${esc(friend.bio || 'No bio yet')}</p>
+                    <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold" style="background:${rel?.status === 'accepted' ? 'var(--sage-soft)' : 'var(--accent-soft)'};color:${rel?.status === 'accepted' ? 'var(--sage)' : 'var(--accent)'}">
+                      ${rel?.status === 'accepted' ? 'Connected on Let’s Wish' : 'Public Profile'}
+                    </span>
+                  </div>
+                </div>
+                ${rel?.status === 'accepted' ? `<button type="button" data-fr-remove="${rel.id}" class="tap px-4 py-2 rounded-full text-xs font-semibold" style="background:var(--danger-soft);color:var(--danger)">Remove friend</button>` : ''}
+              </section>
+              <section class="space-y-3">
+                <h2 class="font-display text-xl font-semibold">Public wishlists (${pubLists.length})</h2>
+                ${pubLists.length ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${pubLists.map(wl => renderWishlistCard(wl, { visitor: true, showOwner: false })).join('')}
+                  </div>
+                ` : `<div class="app-card rounded-3xl p-6 text-center text-sm" style="color:var(--muted)">No public wishlists yet. Ask ${esc(friend.name.split(' ')[0])} to send you a secret share link!</div>`}
+              </section>
+            </div>
+          `;
+        }
+      }
+
+      const incoming = state.friends.filter(f => f.toId === me.id && f.status === 'pending');
+      const outgoing = state.friends.filter(f => f.fromId === me.id && f.status === 'pending');
+      const accepted = state.friends.filter(f => (f.fromId === me.id || f.toId === me.id) && f.status === 'accepted');
+      const q = ui.letsWishSearch.trim().toLowerCase();
+      const discoverUsers = state.users.filter(u =>
+        u.id !== me.id && u.discoverable && u.status !== 'suspended' &&
+        (!q || u.name.toLowerCase().includes(q) || (u.bio || '').toLowerCase().includes(q))
+      );
+
+      return `
+        <div class="view-in space-y-5">
+          <!-- Intro Banner -->
+          <section class="app-card rounded-[2rem] p-5 sm:p-6 space-y-2" style="background:linear-gradient(135deg,var(--blush-soft),var(--accent-soft))">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-2xl flex items-center justify-center" style="background:var(--surface);color:var(--blush)"><i data-lucide="users" class="w-4 h-4"></i></span>
+              <h1 class="font-display text-2xl sm:text-3xl font-semibold">Let's Wish</h1>
+            </div>
+            <p class="text-sm max-w-xl" style="color:var(--muted)">
+              Connect with friends and family just like on Facebook! Once connected, you can easily browse each other's <strong>Public</strong> wishlists — and paste any shared link they send you to open <strong>Link-only</strong> lists too.
+            </p>
+          </section>
+
+          <!-- Open a Shared Link Card -->
+          <form id="lw-link-form" class="app-card rounded-3xl p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+            <div class="flex items-center gap-2 flex-1">
+              <i data-lucide="link-2" class="w-4 h-4 shrink-0 ml-1" style="color:var(--accent)"></i>
+              <input id="lw-link-input" value="${esc(ui.letsWishLinkInput)}" placeholder="Have a friend's link or code? e.g. wish-abc123" class="flex-1 px-3 py-2.5 rounded-2xl text-xs font-mono" style="background:var(--surface-2)" />
+            </div>
+            <button type="submit" class="tap px-5 py-2.5 rounded-2xl text-xs font-semibold shrink-0" style="background:var(--accent);color:var(--accent-fg)">Open wishlist</button>
+          </form>
+
+          <!-- Tabs -->
+          <div class="flex p-1 rounded-2xl gap-1" style="background:var(--surface-2)">
+            ${[
+              ['friends', `Friends (${accepted.length})`],
+              ['requests', `Requests (${incoming.length})`],
+              ['find', 'Find People'],
+            ].map(([id, label]) => `
+              <button type="button" data-lw-tab="${id}" class="tap flex-1 py-2.5 rounded-xl text-xs font-semibold" style="background:${ui.letsWishTab === id ? 'var(--surface)' : 'transparent'};color:${ui.letsWishTab === id ? 'var(--fg)' : 'var(--muted)'};box-shadow:${ui.letsWishTab === id ? 'var(--shadow-card)' : 'none'}">${label}</button>
+            `).join('')}
+          </div>
+
+          ${ui.letsWishTab === 'friends' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${accepted.length ? accepted.map(rel => {
+                const otherId = rel.fromId === me.id ? rel.toId : rel.fromId;
+                const u = state.users.find(x => x.id === otherId);
+                if (!u) return '';
+                const pubCount = state.wishlists.filter(w => w.ownerId === u.id && w.privacy === 'public' && w.status === 'active').length;
+                const ini = u.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                return `
+                  <div class="app-card rounded-3xl p-4 flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center font-display text-lg font-semibold shrink-0" style="background:var(--accent-soft);color:var(--accent)">${ini}</div>
+                    <div class="min-w-0 flex-1">
+                      <p class="font-semibold text-sm truncate">${esc(u.name)}</p>
+                      <p class="text-[11px]" style="color:var(--muted)">${pubCount} public ${pubCount === 1 ? 'wishlist' : 'wishlists'}</p>
+                    </div>
+                    <button type="button" data-lw-view="${u.id}" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent)">View lists</button>
+                  </div>
+                `;
+              }).join('') : `<div class="app-card rounded-3xl p-8 text-center text-sm sm:col-span-2" style="color:var(--muted)">No friends yet. Check <strong>Requests</strong> or <strong>Find People</strong> to start wishing together!</div>`}
+            </div>
+          ` : ''}
+
+          ${ui.letsWishTab === 'requests' ? `
+            <div class="space-y-4">
+              <div class="space-y-2.5">
+                <h2 class="text-xs font-semibold uppercase tracking-wider px-1" style="color:var(--muted)">Incoming Requests (${incoming.length})</h2>
+                ${incoming.length ? incoming.map(rel => {
+                  const u = state.users.find(x => x.id === rel.fromId);
+                  if (!u) return '';
+                  const ini = u.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                  return `
+                    <div class="app-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+                      <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center font-display font-semibold shrink-0" style="background:var(--blush-soft);color:var(--blush)">${ini}</div>
+                        <div>
+                          <p class="font-semibold text-sm">${esc(u.name)}</p>
+                          <p class="text-[11px]" style="color:var(--muted)">Wants to connect on Let's Wish</p>
+                        </div>
+                      </div>
+                      <div class="flex gap-2">
+                        <button type="button" data-fr-accept="${rel.id}" class="tap px-4 py-2 rounded-full text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg)">Accept</button>
+                        <button type="button" data-fr-decline="${rel.id}" class="tap px-4 py-2 rounded-full text-xs font-medium" style="background:var(--surface-2);color:var(--muted)">Decline</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('') : `<div class="app-card rounded-3xl p-6 text-center text-xs" style="color:var(--muted)">No incoming friend requests right now.</div>`}
+              </div>
+              ${outgoing.length ? `
+                <div class="space-y-2.5">
+                  <h2 class="text-xs font-semibold uppercase tracking-wider px-1" style="color:var(--muted)">Sent Requests (${outgoing.length})</h2>
+                  ${outgoing.map(rel => {
+                    const u = state.users.find(x => x.id === rel.toId);
+                    if (!u) return '';
+                    return `
+                      <div class="app-card rounded-3xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                          <p class="font-semibold text-sm">${esc(u.name)}</p>
+                          <p class="text-[11px]" style="color:var(--muted)">Pending approval</p>
+                        </div>
+                        <button type="button" data-fr-remove="${rel.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-medium" style="background:var(--surface-2);color:var(--muted)">Cancel</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          ${ui.letsWishTab === 'find' ? `
+            <div class="space-y-3">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style="color:var(--subtle)"></i>
+                <input id="lw-search" value="${esc(ui.letsWishSearch)}" placeholder="Search discoverable users by name..." class="w-full pl-11 pr-4 py-3 rounded-2xl text-sm" style="background:var(--surface)" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${discoverUsers.map(u => {
+                  const rel = friendRelation(u.id);
+                  const ini = u.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                  return `
+                    <div class="app-card rounded-3xl p-4 flex items-center gap-3.5">
+                      <div class="w-11 h-11 rounded-full flex items-center justify-center font-display font-semibold shrink-0" style="background:var(--sky);color:var(--sky-fg)">${ini}</div>
+                      <div class="min-w-0 flex-1">
+                        <p class="font-semibold text-sm truncate">${esc(u.name)}</p>
+                        <p class="text-[11px] truncate" style="color:var(--muted)">${esc(u.bio || 'Discoverable profile')}</p>
+                      </div>
+                      ${rel?.status === 'accepted' ? `<button type="button" data-lw-view="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold" style="background:var(--sage-soft);color:var(--sage)">Friends</button>`
+                        : rel?.status === 'pending' ? `<span class="px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--surface-2);color:var(--muted)">Pending</span>`
+                        : `<button type="button" data-fr-send="${u.id}" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg)">Add friend</button>`}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Admin Console (Full Moderation Powers — NO plaintext passwords)
+    // =========================================================================
+    function logAdmin(action, detail) {
+      if (!Array.isArray(state.adminLogs)) state.adminLogs = [];
+      state.adminLogs.unshift({ id: uid('log'), action, detail, createdAt: new Date().toISOString() });
+      if (state.adminLogs.length > 50) state.adminLogs = state.adminLogs.slice(0, 50);
+    }
+
+    function openAdminInspectWishlist(wl) {
+      const owner = state.users.find(u => u.id === wl.ownerId);
+      const items = state.items.filter(i => i.wishlistId === wl.id);
+      const resCount = state.reservations.filter(r => r.wishlistId === wl.id && r.status === 'active').length;
+      openModal({
+        title: wl.title,
+        subtitle: `by ${owner?.name || 'Unknown'} (${owner?.email || 'no email'}) · ${wl.privacy.toUpperCase()} · ${wl.status.toUpperCase()}`,
+        maxW: 'max-w-lg',
+        bodyHtml: `
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-3 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${items.length}</p><p style="color:var(--muted)">Items</p></div>
+            <div class="p-3 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${resCount}</p><p style="color:var(--muted)">Reserved</p></div>
+            <div class="p-3 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base capitalize">${wl.privacy}</p><p style="color:var(--muted)">Privacy</p></div>
+          </div>
+          ${wl.description ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">${esc(wl.description)}</p>` : ''}
+          <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+            ${items.length ? items.map(it => `
+              <div class="p-3 rounded-2xl flex items-center justify-between gap-2 text-xs" style="background:var(--surface-2)">
+                <div class="min-w-0">
+                  <p class="font-semibold truncate">${esc(it.name)}</p>
+                  <p style="color:var(--muted)">Qty ${it.quantity} · ${esc(it.category)}</p>
+                </div>
+                <span class="font-semibold shrink-0">${formatMoney(it.price, it.currency) || '—'}</span>
+              </div>
+            `).join('') : `<p class="text-xs text-center py-4" style="color:var(--muted)">No items in this wishlist.</p>`}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+            <button type="button" id="adm-ins-priv" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent)">Force Private</button>
+            <button type="button" id="adm-ins-arch" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--surface-2)">${wl.status === 'archived' ? 'Restore' : 'Archive'}</button>
+            <button type="button" id="adm-ins-del" class="tap px-3.5 py-2 rounded-full text-xs font-semibold ml-auto" style="background:var(--danger-soft);color:var(--danger)">Delete list</button>
+          </div>
+        `,
+        onMount: (root) => {
+          root.querySelector('#adm-ins-priv').addEventListener('click', () => {
+            wl.privacy = 'private'; wl.shareToken = null;
+            logAdmin('Forced Private', `"${wl.title}" set to Private & link revoked`);
+            saveState(); closeModal(); toast('Wishlist forced to Private', 'success'); render();
+          });
+          root.querySelector('#adm-ins-arch').addEventListener('click', () => {
+            wl.status = wl.status === 'archived' ? 'active' : 'archived';
+            logAdmin(wl.status === 'archived' ? 'Archived Wishlist' : 'Restored Wishlist', `"${wl.title}"`);
+            saveState(); closeModal(); toast(`Wishlist ${wl.status}`); render();
+          });
+          root.querySelector('#adm-ins-del').addEventListener('click', () => {
+            closeModal();
+            confirmAdminDeleteWishlist(wl);
+          });
+        }
+      });
+    }
+
+    function confirmAdminDeleteWishlist(wl) {
+      openConfirm({
+        title: 'Admin: Delete wishlist?',
+        message: `Permanently delete "${wl.title}" (${wl.privacy}) along with all its items, share links, and active reservations?`,
+        confirmLabel: 'Delete permanently', danger: true,
+        onConfirm: () => {
+          state.wishlists = state.wishlists.filter(w => w.id !== wl.id);
+          state.items = state.items.filter(i => i.wishlistId !== wl.id);
+          state.reservations = state.reservations.filter(r => r.wishlistId !== wl.id);
+          state.savedIds = state.savedIds.filter(id => id !== wl.id);
+          logAdmin('Deleted Wishlist', `"${wl.title}" (${wl.privacy}) removed`);
+          saveState(); toast('Wishlist permanently deleted', 'success'); render();
+        }
+      });
+    }
+
+    function openAdminMessageUser(user) {
+      openModal({
+        title: `Send notice to ${user.name}`,
+        subtitle: user.email,
+        maxW: 'max-w-md',
+        bodyHtml: `
+          <form id="adm-msg-form" class="space-y-3">
+            <input id="adm-msg-title" required placeholder="Subject (e.g. Account reminder)" class="w-full px-4 py-2.5 rounded-2xl text-sm" />
+            <textarea id="adm-msg-body" required rows="3" placeholder="Write a message to appear in their Alerts tab..." class="w-full px-4 py-2.5 rounded-2xl text-sm"></textarea>
+            <button type="submit" class="tap w-full py-3 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Send in-app notice</button>
+          </form>
+        `,
+        onMount: (root) => {
+          root.querySelector('#adm-msg-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = root.querySelector('#adm-msg-title').value.trim();
+            const body = root.querySelector('#adm-msg-body').value.trim();
+            addNotification(user.id, { kind: 'security', title: `Admin: ${title}`, body });
+            logAdmin('Sent Notice', `To ${user.email}: "${title}"`);
+            saveState(); closeModal(); toast('Notice sent to user', 'success'); render();
+          });
+        }
+      });
+    }
+
+    function openAdminAccountDetailModal(user) {
+      const lists = state.wishlists.filter(w => w.ownerId === user.id);
+      const itemCount = lists.reduce((s, w) => s + state.items.filter(i => i.wishlistId === w.id).length, 0);
+      const resCount = state.reservations.filter(r => lists.some(w => w.id === r.wishlistId) && r.status === 'active').length;
+      const friendCount = (state.friends || []).filter(f => (f.fromId === user.id || f.toId === user.id) && f.status === 'accepted').length;
+      const reqCount = (state.adminInbox || []).filter(r => r.userId === user.id).length;
+      const ini = user.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+      const suspended = user.status === 'suspended';
+      const isAdmin = user.role === 'admin';
+      const isPrimary = user.email === 'henerlorenzana@gmail.com';
+
+      openModal({
+        title: user.name,
+        subtitle: `Account details · Joined ${formatDate(user.createdAt)}`,
+        maxW: 'max-w-lg',
+        bodyHtml: `
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl" style="background:var(--surface-2)">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center font-display text-xl font-semibold shrink-0" style="background:var(--accent-soft);color:var(--accent)">${ini}</div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase" style="background:${isAdmin ? 'var(--accent-soft)' : 'var(--surface)'};color:${isAdmin ? 'var(--accent)' : 'var(--muted)'}">${user.role || 'user'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${suspended ? 'var(--danger-soft)' : 'var(--sage-soft)'};color:${suspended ? 'var(--danger)' : 'var(--sage)'}">${suspended ? 'Suspended' : 'Active'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px]" style="background:var(--surface);color:var(--muted)">${user.discoverable ? 'Public profile' : 'Hidden'}</span>
+              </div>
+              <p class="text-xs font-mono truncate" style="color:var(--fg)">Email: ${esc(user.email)}</p>
+              <p class="text-[11px]" style="color:var(--muted)">Password: Protected (encrypted / never viewable)</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${lists.length}</p><p class="text-[10px]" style="color:var(--muted)">Lists</p></div>
+            <div class="p-2.5 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${itemCount}</p><p class="text-[10px]" style="color:var(--muted)">Items</p></div>
+            <div class="p-2.5 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${friendCount}</p><p class="text-[10px]" style="color:var(--muted)">Friends</p></div>
+            <div class="p-2.5 rounded-2xl" style="background:var(--surface-2)"><p class="font-bold text-base">${reqCount}</p><p class="text-[10px]" style="color:var(--muted)">Requests</p></div>
+          </div>
+
+          ${user.bio ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">Bio: ${esc(user.bio)}</p>` : ''}
+
+          <div class="space-y-2">
+            <p class="text-xs font-semibold">User Wishlists (${lists.length})</p>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              ${lists.length ? lists.map(wl => `
+                <button type="button" data-admdet-wl="${wl.id}" class="tap w-full p-2.5 rounded-2xl flex items-center justify-between gap-2 text-left text-xs" style="background:var(--surface-2)">
+                  <div class="min-w-0">
+                    <p class="font-semibold truncate">${esc(wl.title)}</p>
+                    <p class="text-[10px]" style="color:var(--muted)">${wl.privacy} · ${wl.status}</p>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0" style="color:var(--muted)"></i>
+                </button>
+              `).join('') : `<p class="text-xs py-2" style="color:var(--muted)">No wishlists created yet.</p>`}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color:var(--border)">
+            <button type="button" id="admdet-edit" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg)">Edit email / Reset pw</button>
+            <button type="button" id="admdet-msg" class="tap px-3.5 py-2 rounded-full text-xs font-medium" style="background:var(--sky);color:var(--sky-fg)">Send notice</button>
+            ${!isPrimary ? `
+              <button type="button" id="admdet-role" class="tap px-3.5 py-2 rounded-full text-xs font-medium" style="background:var(--accent-soft);color:var(--accent)">${isAdmin ? 'Demote to user' : 'Make admin'}</button>
+              <button type="button" id="admdet-susp" class="tap px-3.5 py-2 rounded-full text-xs font-semibold" style="background:${suspended ? 'var(--sage-soft)' : 'var(--butter)'};color:${suspended ? 'var(--sage)' : 'var(--butter-fg)'}">${suspended ? 'Restore' : 'Suspend'}</button>
+              <button type="button" id="admdet-del" class="tap px-3.5 py-2 rounded-full text-xs font-semibold ml-auto" style="background:var(--danger-soft);color:var(--danger)">Delete account</button>
+            ` : `<span class="text-[11px] self-center ml-auto" style="color:var(--subtle)">Primary admin</span>`}
+          </div>
+        `,
+        onMount: (root) => {
+          root.querySelectorAll('[data-admdet-wl]').forEach(b => b.addEventListener('click', () => {
+            const w = state.wishlists.find(x => x.id === b.dataset.admdetWl);
+            if (w) openAdminInspectWishlist(w);
+          }));
+          root.querySelector('#admdet-edit').addEventListener('click', () => openAdminEditAccount(user));
+          root.querySelector('#admdet-msg').addEventListener('click', () => openAdminMessageUser(user));
+          root.querySelector('#admdet-role')?.addEventListener('click', () => {
+            user.role = user.role === 'admin' ? 'user' : 'admin';
+            logAdmin('Changed Role', `${user.email} is now ${user.role}`);
+            saveState(); toast(`${user.name} is now ${user.role}`, 'success');
+            openAdminAccountDetailModal(user); render();
+          });
+          root.querySelector('#admdet-susp')?.addEventListener('click', () => {
+            user.status = user.status === 'suspended' ? 'active' : 'suspended';
+            logAdmin(user.status === 'suspended' ? 'Suspended Account' : 'Restored Account', user.email);
+            saveState(); toast(`Account ${user.status === 'suspended' ? 'suspended' : 'restored'}`, 'success');
+            openAdminAccountDetailModal(user); render();
+          });
+          root.querySelector('#admdet-del')?.addEventListener('click', () => {
+            openConfirm({
+              title: 'Admin: Delete account?',
+              message: `Permanently delete ${user.name} (${user.email}) and ALL of their wishlists, items, reservations, and friend connections?`,
+              confirmLabel: 'Delete account', danger: true,
+              onConfirm: () => {
+                const myIds = state.wishlists.filter(w => w.ownerId === user.id).map(w => w.id);
+                state.wishlists = state.wishlists.filter(w => w.ownerId !== user.id);
+                state.items = state.items.filter(i => !myIds.includes(i.wishlistId));
+                state.reservations = state.reservations.filter(r => !myIds.includes(r.wishlistId));
+                if (Array.isArray(state.friends)) state.friends = state.friends.filter(f => f.fromId !== user.id && f.toId !== user.id);
+                state.notifications = state.notifications.filter(n => n.userId !== user.id);
+                state.users = state.users.filter(x => x.id !== user.id);
+                logAdmin('Deleted Account', `${user.name} (${user.email})`);
+                saveState(); toast('Account permanently deleted', 'success'); render();
+              }
+            });
+          });
+        }
+      });
+    }
+
+    function openAdminEditAccount(user) {
+      openModal({
+        title: `Edit account: ${user.name}`,
+        subtitle: 'Change email or send a secure password reset (passwords are never stored in plaintext).',
+        maxW: 'max-w-md',
+        bodyHtml: `
+          <form id="adm-edit-acct-form" class="space-y-3.5">
+            <div>
+              <label class="text-xs font-medium block mb-1" style="color:var(--muted)">Display name</label>
+              <input id="adm-ea-name" required class="w-full px-4 py-2.5 rounded-2xl text-sm" value="${esc(user.name)}" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1" style="color:var(--muted)">Email address</label>
+              <input id="adm-ea-email" type="email" required class="w-full px-4 py-2.5 rounded-2xl text-sm font-mono" value="${esc(user.email)}" />
+            </div>
+            <button type="submit" class="tap w-full py-3 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Save account changes</button>
+          </form>
+          <div class="pt-3 border-t space-y-2" style="border-color:var(--border)">
+            <p class="text-xs font-semibold">Password Security</p>
+            <p class="text-[11px] leading-relaxed" style="color:var(--muted)">For user privacy and security, admins never view or type a user's password directly. Trigger a secure reset link instead (connects to Supabase Auth when live).</p>
+            <button type="button" id="adm-ea-reset-pw" class="tap w-full py-2.5 rounded-2xl text-xs font-semibold" style="background:var(--butter);color:var(--butter-fg)">Send password reset link</button>
+          </div>
+        `,
+        onMount: (root) => {
+          root.querySelector('#adm-edit-acct-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newName = root.querySelector('#adm-ea-name').value.trim();
+            const newEmail = root.querySelector('#adm-ea-email').value.trim().toLowerCase();
+            if (!newEmail) return;
+            const dup = state.users.find(x => x.id !== user.id && x.email.toLowerCase() === newEmail);
+            if (dup) { toast('Another account already uses that email', 'error'); return; }
+            const oldEmail = user.email;
+            user.name = newName || user.name;
+            user.email = newEmail;
+            logAdmin('Edited Account', `${oldEmail} → ${newEmail}`);
+            addNotification(user.id, { kind: 'security', title: 'Admin updated your account', body: `Your email is now set to ${newEmail}.` });
+            saveState(); closeModal(); toast('Account updated', 'success'); render();
+          });
+          root.querySelector('#adm-ea-reset-pw').addEventListener('click', () => {
+            logAdmin('Sent Password Reset', `Reset link requested for ${user.email}`);
+            addNotification(user.id, { kind: 'security', title: 'Password reset link sent', body: `A secure password reset link was triggered for ${user.email}.` });
+            saveState(); closeModal(); toast('Password reset link queued!', 'success'); render();
+          });
+        }
+      });
+    }
+
+    function openAdminReplyInbox(item) {
+      openModal({
+        title: 'Reply to user request',
+        subtitle: `${item.userName} (${item.userEmail}) · ${item.type}`,
+        maxW: 'max-w-md',
+        bodyHtml: `
+          <div class="p-3 rounded-2xl text-xs space-y-1" style="background:var(--surface-2)">
+            <p class="font-semibold">${esc(item.subject)}</p>
+            <p style="color:var(--muted)">${esc(item.message)}</p>
+          </div>
+          <form id="adm-reply-form" class="space-y-3">
+            <textarea id="adm-reply-text" required rows="3" placeholder="Write your reply (sent to their Alerts and shown in their Requests tab)..." class="w-full px-4 py-2.5 rounded-2xl text-sm">${esc(item.reply || '')}</textarea>
+            <select id="adm-reply-status" class="w-full px-3.5 py-2.5 rounded-2xl text-sm">
+              <option value="in_review" ${item.status === 'in_review' ? 'selected' : ''}>Mark In Review</option>
+              <option value="resolved" selected>Mark Resolved</option>
+            </select>
+            <button type="submit" class="tap w-full py-3 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Send reply</button>
+          </form>
+        `,
+        onMount: (root) => {
+          root.querySelector('#adm-reply-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            item.reply = root.querySelector('#adm-reply-text').value.trim();
+            item.status = root.querySelector('#adm-reply-status').value;
+            addNotification(item.userId, { kind: 'security', title: `Admin replied: ${item.subject}`, body: item.reply });
+            logAdmin('Replied to Request', `To ${item.userEmail} (${item.status})`);
+            saveState(); closeModal(); toast('Reply sent!', 'success'); render();
+          });
+        }
+      });
+    }
+
+    function openAdminDecisionModal(item, decision) {
+      const isApprove = decision === 'approved';
+      openModal({
+        title: isApprove ? 'Approve request' : 'Deny request',
+        subtitle: `${item.userName} · ${item.subject}`,
+        maxW: 'max-w-md',
+        bodyHtml: `
+          <div class="p-3 rounded-2xl text-xs space-y-1" style="background:var(--surface-2)">
+            <p class="font-semibold">${esc(item.type)}</p>
+            <p style="color:var(--muted)">${esc(item.message)}</p>
+          </div>
+          <form id="adm-dec-form" class="space-y-3">
+            <div>
+              <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Optional note / detail info for user</label>
+              <textarea id="adm-dec-note" rows="3" placeholder="${isApprove ? 'Optional confirmation note...' : 'Optional reason or next step...'}" class="w-full px-4 py-2.5 rounded-2xl text-sm">${esc(item.reply || '')}</textarea>
+            </div>
+            <div class="flex gap-2.5">
+              <button type="button" data-close-modal="1" class="tap flex-1 py-3 rounded-2xl text-sm font-medium" style="background:var(--surface-2);color:var(--fg)">Cancel</button>
+              <button type="submit" class="tap flex-1 py-3 rounded-2xl text-sm font-semibold text-white" style="background:${isApprove ? 'var(--sage)' : 'var(--danger)'}">${isApprove ? 'Confirm Approve' : 'Confirm Deny'}</button>
+            </div>
+          </form>
+        `,
+        onMount: (root) => {
+          root.querySelector('#adm-dec-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const note = root.querySelector('#adm-dec-note').value.trim();
+            item.status = decision;
+            item.reply = note;
+            addNotification(item.userId, {
+              kind: 'security',
+              title: `Request ${isApprove ? 'approved' : 'denied'}: ${item.subject}`,
+              body: note || (isApprove ? 'Your request has been approved by the admin.' : 'Your request could not be approved at this time.'),
+            });
+            logAdmin(isApprove ? 'Approved Request' : 'Denied Request', `${item.userEmail}: ${item.subject}${note ? ` (${note})` : ''}`);
+            saveState(); closeModal();
+            toast(`Request ${isApprove ? 'approved' : 'denied'}`, 'success');
+            render();
+          });
+        }
+      });
+    }
+
+    function renderSupport() {
+      const me = currentUser();
+      if (!me) return renderWelcome();
+      if (!Array.isArray(state.adminInbox)) state.adminInbox = [];
+      const mine = state.adminInbox.filter(x => x.userId === me.id);
+      return `
+        <div class="view-in max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center gap-2">
+            <button type="button" id="sup-back" class="tap w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--surface);border:1px solid var(--border)"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+            <div>
+              <h1 class="font-display text-3xl font-semibold">Contact Admin</h1>
+              <p class="text-xs" style="color:var(--muted)">Request account changes (email, password help, name) or submit a report.</p>
+            </div>
+          </div>
+
+          <form id="sup-form" class="app-card rounded-3xl p-5 space-y-3.5">
+            <div>
+              <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Request type</label>
+              <select id="sup-type" class="w-full px-3.5 py-3 rounded-2xl text-sm">
+                <option>Change Email Request</option>
+                <option>Password / Account Help</option>
+                <option>Profile / Name Change</option>
+                <option>Report a User or Wishlist</option>
+                <option>Report a Bug / Issue</option>
+                <option>Other Request</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Subject</label>
+              <input id="sup-subject" required placeholder="Short summary of your request" class="w-full px-4 py-3 rounded-2xl text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1.5" style="color:var(--muted)">Details</label>
+              <textarea id="sup-msg" required rows="3" placeholder="Tell the admin what you need changed or reported (never type your password)..." class="w-full px-4 py-3 rounded-2xl text-sm"></textarea>
+            </div>
+            <button type="submit" class="tap w-full py-3.5 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Submit to Admin Inbox</button>
+          </form>
+
+          <section class="space-y-3">
+            <h2 class="font-display text-xl font-semibold">My submitted requests (${mine.length})</h2>
+            ${mine.length ? mine.map(r => `
+              <div class="app-card rounded-3xl p-4 space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize" style="background:${(r.status === 'resolved' || r.status === 'approved') ? 'var(--sage-soft)' : r.status === 'denied' ? 'var(--danger-soft)' : r.status === 'in_review' ? 'var(--butter)' : 'var(--accent-soft)'};color:${(r.status === 'resolved' || r.status === 'approved') ? 'var(--sage)' : r.status === 'denied' ? 'var(--danger)' : r.status === 'in_review' ? 'var(--butter-fg)' : 'var(--accent)'}">${r.status.replace('_', ' ')}</span>
+                  <span class="text-[11px] font-medium" style="color:var(--muted)">${esc(r.type)}</span>
+                  <span class="text-[10px] ml-auto" style="color:var(--subtle)">${formatDate(r.createdAt)}</span>
+                </div>
+                <p class="font-semibold text-sm">${esc(r.subject)}</p>
+                <p class="text-xs leading-relaxed" style="color:var(--muted)">${esc(r.message)}</p>
+                ${r.reply ? `<div class="p-3 rounded-2xl text-xs" style="background:var(--sage-soft);color:var(--sage)"><strong>Admin reply:</strong> ${esc(r.reply)}</div>` : ''}
+              </div>
+            `).join('') : `<div class="app-card rounded-3xl p-6 text-center text-xs" style="color:var(--muted)">You haven't sent any requests or reports yet.</div>`}
+          </section>
+        </div>
+      `;
+    }
+
+    function isPrimaryAdmin() {
+      const me = currentUser();
+      return !!me && me.email.toLowerCase() === 'henerlorenzana@gmail.com';
+    }
+
+    function renderAdmin() {
+      if (!isPrimaryAdmin()) {
+        return `<div class="view-in max-w-md mx-auto py-12 text-center app-card rounded-3xl p-6 space-y-3">
+          <p class="font-display text-xl font-semibold">Admin access only</p>
+          <p class="text-xs" style="color:var(--muted)">Only the primary admin account can open this page.</p>
+          <button type="button" data-nav="home" class="tap px-5 py-2.5 rounded-full text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg)">Back to Home</button>
+        </div>`;
+      }
+      const openReports = state.reports.filter(r => r.status !== 'resolved');
+      const pubLists = state.wishlists.filter(w => w.privacy === 'public' && w.status === 'active');
+      const aq = ui.adminSearch.trim().toLowerCase();
+      const filteredUsers = state.users.filter(u => !aq || `${u.name} ${u.email} ${u.status || 'active'}`.toLowerCase().includes(aq));
+
+      const wlq = (ui.adminListSearch || '').trim().toLowerCase();
+      const filteredLists = state.wishlists.filter(wl => {
+        const owner = state.users.find(u => u.id === wl.ownerId);
+        if (ui.adminListFilter === 'public' && wl.privacy !== 'public') return false;
+        if (ui.adminListFilter === 'link' && wl.privacy !== 'link') return false;
+        if (ui.adminListFilter === 'private' && wl.privacy !== 'private') return false;
+        if (ui.adminListFilter === 'draft' && wl.status !== 'draft') return false;
+        if (ui.adminListFilter === 'archived' && wl.status !== 'archived') return false;
+        if (wlq && !`${wl.title} ${owner?.name || ''} ${owner?.email || ''}`.toLowerCase().includes(wlq)) return false;
+        return true;
+      });
+      const logs = Array.isArray(state.adminLogs) ? state.adminLogs : [];
+      const inboxAll = Array.isArray(state.adminInbox) ? state.adminInbox : [];
+      const inboxOpen = inboxAll.filter(x => x.status === 'pending' || x.status === 'in_review');
+      const inboxFiltered = ui.adminInboxFilter === 'all' ? inboxAll : inboxAll.filter(x => x.status === ui.adminInboxFilter);
+
+      return `
+        <div class="view-in space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2" style="background:var(--butter);color:var(--butter-fg)">
+                <i data-lucide="shield" class="w-3 h-3"></i> Admin Console
+              </div>
+              <h1 class="font-display text-3xl font-semibold">Admin Dashboard</h1>
+              <p class="text-xs mt-1 max-w-2xl" style="color:var(--muted)">
+                Full control over accounts, public & private wishlists, moderation reports, announcements, and audit logs. Passwords are never stored or shown for security.
+              </p>
+            </div>
+          </div>
+
+          <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${[
+              { label: 'Accounts', val: state.users.length, icon: 'users', bg: 'var(--accent-soft)', fg: 'var(--accent)' },
+              { label: 'All Wishlists', val: state.wishlists.length, icon: 'library', bg: 'var(--sage-soft)', fg: 'var(--sage)' },
+              { label: 'Reservations', val: state.reservations.length, icon: 'gift', bg: 'var(--blush-soft)', fg: 'var(--blush)' },
+              { label: 'Open Reports', val: openReports.length, icon: 'flag', bg: 'var(--danger-soft)', fg: 'var(--danger)' },
+            ].map(k => `
+              <div class="app-card rounded-3xl p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background:${k.bg};color:${k.fg}"><i data-lucide="${k.icon}" class="w-4 h-4"></i></div>
+                <div><p class="font-display text-2xl font-semibold leading-none">${k.val}</p><p class="text-[11px] mt-1" style="color:var(--muted)">${k.label}</p></div>
+              </div>
+            `).join('')}
+          </section>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar p-1 rounded-2xl" style="background:var(--surface-2)">
+            ${[
+              ['inbox', `Inbox (${inboxOpen.length})`],
+              ['accounts', `Accounts (${state.users.length})`],
+              ['wishlists', `All Lists (${state.wishlists.length})`],
+              ['reports', `Reports (${openReports.length})`],
+              ['broadcast', 'Announcements'],
+              ['logs', `Audit Log (${logs.length})`],
+            ].map(([id, label]) => `
+              <button type="button" data-adm-tab="${id}" class="tap shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold" style="background:${ui.adminTab === id ? 'var(--surface)' : 'transparent'};color:${ui.adminTab === id ? 'var(--fg)' : 'var(--muted)'};box-shadow:${ui.adminTab === id ? 'var(--shadow-card)' : 'none'}">${label}</button>
+            `).join('')}
+          </div>
+
+          ${ui.adminTab === 'inbox' ? `
+            <div class="space-y-3">
+              <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                ${[['all', 'All'], ['pending', 'Pending'], ['approved', 'Approved'], ['denied', 'Denied'], ['resolved', 'Resolved']].map(([id, label]) => `
+                  <button type="button" data-adm-ifilter="${id}" class="tap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border" style="background:${ui.adminInboxFilter === id ? 'var(--accent)' : 'var(--surface)'};color:${ui.adminInboxFilter === id ? 'var(--accent-fg)' : 'var(--muted)'};border-color:${ui.adminInboxFilter === id ? 'transparent' : 'var(--border)'}">${label}</button>
+                `).join('')}
+              </div>
+              <div class="space-y-2.5">
+                ${inboxFiltered.length ? inboxFiltered.map(req => `
+                  <div class="app-card rounded-3xl p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize" style="background:${(req.status === 'resolved' || req.status === 'approved') ? 'var(--sage-soft)' : req.status === 'in_review' ? 'var(--butter)' : req.status === 'denied' ? 'var(--danger-soft)' : 'var(--accent-soft)'};color:${(req.status === 'resolved' || req.status === 'approved') ? 'var(--sage)' : req.status === 'in_review' ? 'var(--butter-fg)' : req.status === 'denied' ? 'var(--danger)' : 'var(--accent)'}">${req.status.replace('_', ' ')}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-medium" style="background:var(--surface-2);color:var(--muted)">${esc(req.type)}</span>
+                      <span class="text-[10px] ml-auto" style="color:var(--subtle)">${formatDate(req.createdAt)}</span>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-sm">${esc(req.subject)}</p>
+                      <p class="text-[11px] font-mono" style="color:var(--accent)">${esc(req.userName)} · ${esc(req.userEmail)}</p>
+                      <p class="text-xs mt-1 leading-relaxed" style="color:var(--muted)">${esc(req.message)}</p>
+                      ${req.reply ? `<div class="mt-2 p-2.5 rounded-xl text-xs" style="background:var(--sage-soft);color:var(--sage)"><strong>Your reply:</strong> ${esc(req.reply)}</div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+                      ${req.status !== 'approved' ? `<button type="button" data-adm-approve-req="${req.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background:var(--sage-soft);color:var(--sage)">Approve</button>` : ''}
+                      ${req.status !== 'denied' ? `<button type="button" data-adm-deny-req="${req.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background:var(--danger-soft);color:var(--danger)">Deny</button>` : ''}
+                      <button type="button" data-adm-reply-req="${req.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-medium" style="background:var(--accent-soft);color:var(--accent)">Reply</button>
+                      ${req.status !== 'resolved' ? `<button type="button" data-adm-res-req="${req.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-medium" style="background:var(--surface-2);color:var(--muted)">Resolve</button>` : ''}
+                      <button type="button" data-adm-del-req="${req.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium ml-auto" style="background:var(--danger-soft);color:var(--danger)">Delete</button>
+                    </div>
+                  </div>
+                `).join('') : `<div class="app-card rounded-3xl p-8 text-center text-sm" style="color:var(--muted)">No user requests or reports in this tab.</div>`}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.adminTab === 'accounts' ? `
+            <div class="space-y-3">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style="color:var(--subtle)"></i>
+                <input id="adm-search" value="${esc(ui.adminSearch)}" placeholder="Search accounts by name, email, or status..." class="w-full pl-11 pr-4 py-3 rounded-2xl text-sm" style="background:var(--surface)" />
+              </div>
+              <div class="space-y-2.5">
+                ${filteredUsers.map(u => {
+                  const wlCount = state.wishlists.filter(w => w.ownerId === u.id).length;
+                  const suspended = u.status === 'suspended';
+                  const isAdmin = u.role === 'admin';
+                  return `
+                    <div data-adm-open-user="${u.id}" class="tap app-card rounded-3xl p-4 space-y-3 cursor-pointer">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="space-y-0.5 min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <p class="font-semibold text-sm">${esc(u.name)}</p>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase" style="background:${isAdmin ? 'var(--accent-soft)' : 'var(--surface-2)'};color:${isAdmin ? 'var(--accent)' : 'var(--muted)'}">${u.role || 'user'}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${suspended ? 'var(--danger-soft)' : 'var(--sage-soft)'};color:${suspended ? 'var(--danger)' : 'var(--sage)'}">${suspended ? 'Suspended' : 'Active'}</span>
+                          </div>
+                          <p class="text-xs font-mono truncate" style="color:var(--muted)">${esc(u.email)}</p>
+                          <p class="text-[11px]" style="color:var(--subtle)">${wlCount} wishlist(s) · ${u.discoverable ? 'Public profile' : 'Hidden'} · Joined ${formatDate(u.createdAt)}</p>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+                        <button type="button" data-adm-edit-user="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent)">Edit email / Reset pw</button>
+                        <button type="button" data-adm-msg-user="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--sky);color:var(--sky-fg)">Send notice</button>
+                        ${u.email !== 'henerlorenzana@gmail.com' ? `
+                          <button type="button" data-adm-role-user="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--accent-soft);color:var(--accent)">${isAdmin ? 'Demote to user' : 'Make admin'}</button>
+                          <button type="button" data-adm-toggle-user="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold" style="background:${suspended ? 'var(--sage-soft)' : 'var(--butter)'};color:${suspended ? 'var(--sage)' : 'var(--butter-fg)'}">${suspended ? 'Restore' : 'Suspend'}</button>
+                          <button type="button" data-adm-del-user="${u.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold ml-auto" style="background:var(--danger-soft);color:var(--danger)">Delete account</button>
+                        ` : `<span class="text-[11px] self-center ml-auto" style="color:var(--subtle)">Primary admin</span>`}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.adminTab === 'wishlists' ? `
+            <div class="space-y-3">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style="color:var(--subtle)"></i>
+                <input id="adm-list-search" value="${esc(ui.adminListSearch || '')}" placeholder="Search public, link-only, or private wishlists..." class="w-full pl-11 pr-4 py-3 rounded-2xl text-sm" style="background:var(--surface)" />
+              </div>
+              <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                ${[['all', 'All'], ['public', 'Public'], ['link', 'Link-only'], ['private', 'Private'], ['draft', 'Draft'], ['archived', 'Archived']].map(([id, label]) => `
+                  <button type="button" data-adm-lfilter="${id}" class="tap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border" style="background:${ui.adminListFilter === id ? 'var(--accent)' : 'var(--surface)'};color:${ui.adminListFilter === id ? 'var(--accent-fg)' : 'var(--muted)'};border-color:${ui.adminListFilter === id ? 'transparent' : 'var(--border)'}">${label}</button>
+                `).join('')}
+              </div>
+              <div class="space-y-2.5">
+                ${filteredLists.length ? filteredLists.map(wl => {
+                  const owner = state.users.find(u => u.id === wl.ownerId);
+                  const prog = listProgress(wl.id);
+                  return `
+                    <div class="app-card rounded-3xl p-4 space-y-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <p class="font-semibold text-sm">${esc(wl.title)}</p>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize" style="background:var(--accent-soft);color:var(--accent)">${wl.privacy}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium capitalize" style="background:var(--surface-2);color:var(--muted)">${wl.status}</span>
+                          </div>
+                          <p class="text-xs mt-0.5" style="color:var(--muted)">by ${esc(owner?.name || 'Unknown')} (${esc(owner?.email || '')}) · ${prog.itemCount} items · ${prog.done}/${prog.total} reserved</p>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+                        <button type="button" data-adm-inspect-wl="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent)">Inspect</button>
+                        ${wl.privacy !== 'private' ? `<button type="button" data-adm-force-priv="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--butter);color:var(--butter-fg)">Force private</button>` : ''}
+                        <button type="button" data-adm-archive-wl="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--surface-2);color:var(--muted)">${wl.status === 'archived' ? 'Restore' : 'Archive'}</button>
+                        <button type="button" data-adm-del-wl="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold ml-auto" style="background:var(--danger-soft);color:var(--danger)">Delete</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('') : `<div class="app-card rounded-3xl p-8 text-center text-sm" style="color:var(--muted)">No wishlists match this filter.</div>`}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.adminTab === 'reports' ? `
+            <div class="space-y-2.5">
+              ${state.reports.length ? state.reports.map(rep => {
+                const wl = state.wishlists.find(w => w.id === rep.wishlistId);
+                return `
+                  <div class="app-card rounded-3xl p-4 space-y-2.5">
+                    <div class="space-y-1">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${rep.status === 'resolved' ? 'var(--sage-soft)' : 'var(--danger-soft)'};color:${rep.status === 'resolved' ? 'var(--sage)' : 'var(--danger)'}">${rep.status === 'resolved' ? 'Resolved' : 'Open'}</span>
+                      <p class="font-semibold text-sm">${esc(rep.reason)}</p>
+                      <p class="text-xs" style="color:var(--muted)">Wishlist: ${esc(wl?.title || 'Deleted')} · ${esc(rep.note || 'No extra note')}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+                      ${wl ? `<button type="button" data-adm-inspect-wl="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-medium" style="background:var(--accent-soft);color:var(--accent)">Inspect list</button>` : ''}
+                      ${wl ? `<button type="button" data-adm-del-wl="${wl.id}" class="tap px-3 py-1.5 rounded-full text-xs font-semibold" style="background:var(--danger-soft);color:var(--danger)">Remove list</button>` : ''}
+                      ${rep.status !== 'resolved' ? `<button type="button" data-adm-resolve="${rep.id}" class="tap px-3.5 py-1.5 rounded-full text-xs font-semibold ml-auto" style="background:var(--sage-soft);color:var(--sage)">Mark resolved</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="app-card rounded-3xl p-8 text-center text-sm" style="color:var(--muted)">No reports in the moderation queue.</div>`}
+            </div>
+          ` : ''}
+
+          ${ui.adminTab === 'broadcast' ? `
+            <div class="app-card rounded-3xl p-5 space-y-4">
+              <div>
+                <h2 class="font-semibold text-base">Send Global Announcement</h2>
+                <p class="text-xs mt-0.5" style="color:var(--muted)">Delivers an in-app notification to all ${state.users.length} registered accounts.</p>
+              </div>
+              <form id="adm-bc-form" class="space-y-3">
+                <input id="adm-bc-title" required placeholder="Announcement title (e.g. Holiday update!)" class="w-full px-4 py-3 rounded-2xl text-sm" />
+                <textarea id="adm-bc-body" required rows="3" placeholder="Message for everyone using wishlist..." class="w-full px-4 py-3 rounded-2xl text-sm"></textarea>
+                <button type="submit" class="tap px-5 py-3 rounded-2xl text-sm font-semibold" style="background:var(--accent);color:var(--accent-fg)">Send to all users</button>
+              </form>
+            </div>
+          ` : ''}
+
+          ${ui.adminTab === 'logs' ? `
+            <div class="space-y-2">
+              ${logs.length ? logs.map(l => `
+                <div class="app-card rounded-2xl p-3.5 flex items-start justify-between gap-3 text-xs">
+                  <div>
+                    <p class="font-semibold">${esc(l.action)}</p>
+                    <p style="color:var(--muted)">${esc(l.detail)}</p>
+                  </div>
+                  <span class="shrink-0 text-[10px]" style="color:var(--subtle)">${formatDate(l.createdAt)}</span>
+                </div>
+              `).join('') : `<div class="app-card rounded-3xl p-6 text-center text-xs" style="color:var(--muted)">No admin actions logged yet.</div>`}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // Main App Shell Render (Mobile-first bottom nav + Desktop side rail)
     // =========================================================================
     function render() {
@@ -2398,6 +3205,9 @@
       else if (ui.view === 'profile') body = renderProfile();
       else if (ui.view === 'settings') body = renderSettings();
       else if (ui.view === 'help') body = renderHelp();
+      else if (ui.view === 'letswish') body = renderLetsWish();
+      else if (ui.view === 'admin') body = renderAdmin();
+      else if (ui.view === 'support') body = renderSupport();
       else if (ui.view === 'manage') body = renderManageReservation();
       else body = renderHome();
 
@@ -2409,10 +3219,13 @@
         { id: 'profile', label: 'Profile', icon: 'user-round' },
       ];
       const secondaryNav = [
+        { id: 'letswish', label: "Let's Wish", icon: 'users' },
         { id: 'explore', label: 'Explore', icon: 'compass' },
         { id: 'saved', label: 'Saved', icon: 'bookmark' },
         { id: 'manage', label: 'Reservations', icon: 'ticket' },
         { id: 'settings', label: 'Settings', icon: 'settings' },
+        { id: 'support', label: 'Requests', icon: 'message-square-plus' },
+        ...(isPrimaryAdmin() ? [{ id: 'admin', label: 'Admin', icon: 'shield' }] : []),
         { id: 'help', label: 'Help', icon: 'circle-help' },
       ];
       const showNav = ui.view !== 'welcome';
@@ -2461,6 +3274,9 @@
                 <span class="font-display text-xl font-semibold tracking-tight">wishlist</span>
               </button>
               <div class="flex items-center gap-1.5">
+                <button type="button" data-nav="letswish" class="tap w-9 h-9 rounded-full flex items-center justify-center" style="background:${ui.view === 'letswish' ? 'var(--blush-soft)' : 'var(--surface-2)'};color:${ui.view === 'letswish' ? 'var(--blush)' : 'var(--fg)'}" aria-label="Let's Wish">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </button>
                 <button type="button" data-nav="explore" class="tap w-9 h-9 rounded-full flex items-center justify-center" style="background:${ui.view === 'explore' ? 'var(--accent-soft)' : 'var(--surface-2)'};color:${ui.view === 'explore' ? 'var(--accent)' : 'var(--fg)'}" aria-label="Explore">
                   <i data-lucide="compass" class="w-4 h-4"></i>
                 </button>
@@ -2780,6 +3596,193 @@
       document.getElementById('prof-go-mgr')?.addEventListener('click', () => navigate('manage'));
       document.getElementById('prof-go-help')?.addEventListener('click', () => navigate('help'));
 
+      document.getElementById('prof-go-friends')?.addEventListener('click', () => navigate('letswish'));
+      document.getElementById('prof-go-admin')?.addEventListener('click', () => navigate('admin'));
+
+      // Let's Wish
+      document.getElementById('lw-back-friend')?.addEventListener('click', () => { ui.viewingFriendId = null; render(); });
+      document.querySelectorAll('[data-lw-tab]').forEach(b => b.addEventListener('click', () => { ui.letsWishTab = b.dataset.lwTab; render(); }));
+      document.querySelectorAll('[data-lw-view]').forEach(b => b.addEventListener('click', () => { ui.viewingFriendId = b.dataset.lwView; render(); }));
+      const lws = document.getElementById('lw-search');
+      if (lws) lws.addEventListener('input', (e) => { ui.letsWishSearch = e.target.value; render(); const el = document.getElementById('lw-search'); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); });
+      document.getElementById('lw-link-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('lw-link-input').value.trim();
+        ui.letsWishLinkInput = raw;
+        const tk = raw.includes('#share/') ? raw.split('#share/')[1].trim() : raw;
+        const idPart = raw.includes('#view/') ? raw.split('#view/')[1].trim() : raw;
+        const wlMatch = state.wishlists.find(w => (w.shareToken === tk && w.privacy === 'link' && w.status === 'active') || (w.id === idPart && w.privacy === 'public' && w.status === 'active'));
+        if (wlMatch) {
+          navigate('visitor', { visitorWishlistId: wlMatch.id });
+        } else {
+          toast('No active shared wishlist matches that link/code', 'error');
+        }
+      });
+      document.querySelectorAll('[data-fr-send]').forEach(b => b.addEventListener('click', () => {
+        const me = currentUser(); if (!me) return;
+        const toId = b.dataset.frSend;
+        if (!Array.isArray(state.friends)) state.friends = [];
+        state.friends.push({ id: uid('fr'), fromId: me.id, toId, status: 'pending', createdAt: new Date().toISOString() });
+        saveState(); toast("Let's Wish request sent!", 'success'); render();
+      }));
+      document.querySelectorAll('[data-fr-accept]').forEach(b => b.addEventListener('click', () => {
+        const rel = state.friends.find(f => f.id === b.dataset.frAccept);
+        if (!rel) return;
+        rel.status = 'accepted';
+        saveState(); sparkleBurst(); toast("You're now connected on Let's Wish!", 'success'); render();
+      }));
+      document.querySelectorAll('[data-fr-decline]').forEach(b => b.addEventListener('click', () => {
+        state.friends = state.friends.filter(f => f.id !== b.dataset.frDecline);
+        saveState(); toast('Request declined'); render();
+      }));
+      document.querySelectorAll('[data-fr-remove]').forEach(b => b.addEventListener('click', () => {
+        state.friends = state.friends.filter(f => f.id !== b.dataset.frRemove);
+        ui.viewingFriendId = null;
+        saveState(); toast('Removed from Let’s Wish'); render();
+      }));
+
+      // Admin Console
+      document.querySelectorAll('[data-adm-tab]').forEach(b => b.addEventListener('click', () => { ui.adminTab = b.dataset.admTab; render(); }));
+      const as = document.getElementById('adm-search');
+      if (as) as.addEventListener('input', (e) => { ui.adminSearch = e.target.value; render(); const el = document.getElementById('adm-search'); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); });
+      const als = document.getElementById('adm-list-search');
+      if (als) als.addEventListener('input', (e) => { ui.adminListSearch = e.target.value; render(); const el = document.getElementById('adm-list-search'); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); });
+      document.querySelectorAll('[data-adm-lfilter]').forEach(b => b.addEventListener('click', () => { ui.adminListFilter = b.dataset.admLfilter; render(); }));
+      document.querySelectorAll('[data-adm-msg-user]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.id === b.dataset.admMsgUser);
+        if (u) openAdminMessageUser(u);
+      }));
+      document.querySelectorAll('[data-adm-role-user]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.id === b.dataset.admRoleUser);
+        if (!u) return;
+        u.role = u.role === 'admin' ? 'user' : 'admin';
+        logAdmin('Changed Role', `${u.email} is now ${u.role}`);
+        saveState(); toast(`${u.name} is now ${u.role}`, 'success'); render();
+      }));
+      document.querySelectorAll('[data-adm-toggle-user]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.id === b.dataset.admToggleUser);
+        if (!u) return;
+        u.status = u.status === 'suspended' ? 'active' : 'suspended';
+        logAdmin(u.status === 'suspended' ? 'Suspended Account' : 'Restored Account', u.email);
+        saveState(); toast(`Account ${u.status === 'suspended' ? 'suspended' : 'restored'}`, 'success'); render();
+      }));
+      document.querySelectorAll('[data-adm-del-user]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.id === b.dataset.admDelUser);
+        if (!u) return;
+        openConfirm({
+          title: 'Admin: Delete account?',
+          message: `Permanently delete ${u.name} (${u.email}) and ALL of their wishlists, items, reservations, and friend connections?`,
+          confirmLabel: 'Delete account', danger: true,
+          onConfirm: () => {
+            const myIds = state.wishlists.filter(w => w.ownerId === u.id).map(w => w.id);
+            state.wishlists = state.wishlists.filter(w => w.ownerId !== u.id);
+            state.items = state.items.filter(i => !myIds.includes(i.wishlistId));
+            state.reservations = state.reservations.filter(r => !myIds.includes(r.wishlistId));
+            if (Array.isArray(state.friends)) state.friends = state.friends.filter(f => f.fromId !== u.id && f.toId !== u.id);
+            state.notifications = state.notifications.filter(n => n.userId !== u.id);
+            state.users = state.users.filter(x => x.id !== u.id);
+            logAdmin('Deleted Account', `${u.name} (${u.email})`);
+            saveState(); toast('Account permanently deleted', 'success'); render();
+          }
+        });
+      }));
+      document.querySelectorAll('[data-adm-inspect-wl]').forEach(b => b.addEventListener('click', () => {
+        const w = state.wishlists.find(x => x.id === b.dataset.admInspectWl);
+        if (w) openAdminInspectWishlist(w);
+      }));
+      document.querySelectorAll('[data-adm-force-priv]').forEach(b => b.addEventListener('click', () => {
+        const w = state.wishlists.find(x => x.id === b.dataset.admForcePriv);
+        if (!w) return;
+        w.privacy = 'private'; w.shareToken = null;
+        logAdmin('Forced Private', `"${w.title}" set to Private & link revoked`);
+        saveState(); toast('Wishlist forced to Private', 'success'); render();
+      }));
+      document.querySelectorAll('[data-adm-archive-wl]').forEach(b => b.addEventListener('click', () => {
+        const w = state.wishlists.find(x => x.id === b.dataset.admArchiveWl);
+        if (!w) return;
+        w.status = w.status === 'archived' ? 'active' : 'archived';
+        logAdmin(w.status === 'archived' ? 'Archived Wishlist' : 'Restored Wishlist', `"${w.title}"`);
+        saveState(); toast(`Wishlist ${w.status === 'archived' ? 'archived' : 'restored'}`); render();
+      }));
+      document.querySelectorAll('[data-adm-del-wl]').forEach(b => b.addEventListener('click', () => {
+        const w = state.wishlists.find(x => x.id === b.dataset.admDelWl);
+        if (w) confirmAdminDeleteWishlist(w);
+      }));
+      document.querySelectorAll('[data-adm-resolve]').forEach(b => b.addEventListener('click', () => {
+        const rep = state.reports.find(r => r.id === b.dataset.admResolve);
+        if (!rep) return;
+        rep.status = 'resolved';
+        logAdmin('Resolved Report', rep.reason);
+        saveState(); toast('Report marked resolved', 'success'); render();
+      }));
+      document.getElementById('adm-bc-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('adm-bc-title').value.trim();
+        const body = document.getElementById('adm-bc-body').value.trim();
+        state.users.forEach(u => addNotification(u.id, { kind: 'security', title: `Announcement: ${title}`, body }));
+        logAdmin('Broadcast Sent', `"${title}" to ${state.users.length} accounts`);
+        saveState();
+        toast(`Sent to ${state.users.length} accounts!`, 'success');
+        render();
+      });
+
+      document.getElementById('prof-go-support')?.addEventListener('click', () => navigate('support'));
+      document.getElementById('sup-back')?.addEventListener('click', () => navigate('profile'));
+      document.getElementById('sup-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const me = currentUser(); if (!me) return;
+        if (!Array.isArray(state.adminInbox)) state.adminInbox = [];
+        const type = document.getElementById('sup-type').value;
+        const subject = document.getElementById('sup-subject').value.trim();
+        const message = document.getElementById('sup-msg').value.trim();
+        state.adminInbox.unshift({
+          id: uid('req'), userId: me.id, userName: me.name, userEmail: me.email,
+          type, subject, message, status: 'pending', reply: '', createdAt: new Date().toISOString()
+        });
+        const adminUser = state.users.find(u => u.email === 'henerlorenzana@gmail.com' || u.role === 'admin');
+        if (adminUser) addNotification(adminUser.id, { kind: 'security', title: `New request: ${subject}`, body: `${me.name} (${type})` });
+        saveState(); toast('Request sent to Admin Inbox!', 'success'); render();
+      });
+      document.querySelectorAll('[data-adm-open-user]').forEach(card => card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const u = state.users.find(x => x.id === card.dataset.admOpenUser);
+        if (u) openAdminAccountDetailModal(u);
+      }));
+      document.querySelectorAll('[data-adm-edit-user]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.id === b.dataset.admEditUser);
+        if (u) openAdminEditAccount(u);
+      }));
+      document.querySelectorAll('[data-adm-ifilter]').forEach(b => b.addEventListener('click', () => { ui.adminInboxFilter = b.dataset.admIfilter; render(); }));
+      document.querySelectorAll('[data-adm-approve-req]').forEach(b => b.addEventListener('click', () => {
+        const req = state.adminInbox.find(r => r.id === b.dataset.admApproveReq);
+        if (req) openAdminDecisionModal(req, 'approved');
+      }));
+      document.querySelectorAll('[data-adm-deny-req]').forEach(b => b.addEventListener('click', () => {
+        const req = state.adminInbox.find(r => r.id === b.dataset.admDenyReq);
+        if (req) openAdminDecisionModal(req, 'denied');
+      }));
+      document.querySelectorAll('[data-adm-reply-req]').forEach(b => b.addEventListener('click', () => {
+        const req = state.adminInbox.find(r => r.id === b.dataset.admReplyReq);
+        if (req) openAdminReplyInbox(req);
+      }));
+      document.querySelectorAll('[data-adm-res-req]').forEach(b => b.addEventListener('click', () => {
+        const req = state.adminInbox.find(r => r.id === b.dataset.admResReq);
+        if (!req) return;
+        req.status = 'resolved';
+        logAdmin('Resolved Request', `${req.userEmail}: ${req.subject}`);
+        saveState(); toast('Marked resolved', 'success'); render();
+      }));
+      document.querySelectorAll('[data-adm-del-req]').forEach(b => b.addEventListener('click', () => {
+        state.adminInbox = state.adminInbox.filter(r => r.id !== b.dataset.admDelReq);
+        saveState(); toast('Request removed'); render();
+      }));
+
+      // Default currency in Settings
+      document.getElementById('set-default-cur')?.addEventListener('change', (e) => {
+        state.prefs.defaultCurrency = e.target.value;
+        saveState(); toast(`Default currency set to ${e.target.value}`, 'success');
+      });
+
       // Settings & Help
       document.getElementById('set-back')?.addEventListener('click', () => navigate('profile'));
       document.getElementById('help-back')?.addEventListener('click', () => navigate('profile'));
@@ -2832,6 +3835,8 @@
         });
       });
     }
+
+    window.addEventListener('hashchange', () => { checkHashRoute(); render(); });
 
     // Boot
     checkHashRoute();

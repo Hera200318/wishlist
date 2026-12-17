@@ -1,4 +1,4 @@
-const CACHE = 'wishlist-live-v1';
+const CACHE = 'wishlist-live-v3';
 const ASSETS = ['./index.html', './manifest.json', './icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
